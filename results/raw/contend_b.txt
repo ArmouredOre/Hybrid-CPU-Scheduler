@@ -1,0 +1,16 @@
+== planB, 0 busy threads
+run 1: 7.48 s
+run 2: 9.41 s
+run 3: 8.21 s
+== planB, 1 busy threads
+run 1: 8.09 s
+run 2: 8.07 s
+run 3: 6.48 s
+== planB, 2 busy threads
+run 1: 6.81 s
+run 2: 6.71 s
+run 3: 8.26 s
+== planB, 4 busy threads
+run 1: 7.52 s
+run 2: 7.69 s
+run 3: 6.83 s

@@ -1,0 +1,16 @@
+== stranger, 0 busy threads
+run 1: 7.86 s
+run 2: 7.93 s
+run 3: 6.21 s
+== stranger, 1 busy threads
+run 1: 8.37 s
+run 2: 7.59 s
+run 3: 8.59 s
+== stranger, 2 busy threads
+run 1: 7.14 s
+run 2: 7.68 s
+run 3: 7.28 s
+== stranger, 4 busy threads
+run 1: 8.10 s
+run 2: 7.80 s
+run 3: 8.00 s

@@ -1,0 +1,19 @@
+--- a/scheds/rust/scx_lavd/src/bpf/main.bpf.c
++++ b/scheds/rust/scx_lavd/src/bpf/main.bpf.c
+@@ -834,6 +834,7 @@
+ 	return ret;
+ }
+ 
++#include "plan_hint.h"
+ s32 BPF_STRUCT_OPS(lavd_select_cpu, struct task_struct *p, s32 prev_cpu,
+ 		   u64 wake_flags)
+ {
+@@ -887,7 +888,7 @@
+ 	 * on the idle cpu. Even if there is no idle cpu, still respect
+ 	 * the chosen cpu.
+ 	 */
+-	cpu_id = pick_idle_cpu(&ictx, true, &found_idle);
++	cpu_id = plan_cpu(p); if (cpu_id >= 0) found_idle = true; else cpu_id = pick_idle_cpu(&ictx, true, &found_idle); /* plan hint */
+ 	cpu_id = cpu_id >= 0 ? cpu_id : prev_cpu;
+ 	ictx.taskc->suggested_cpu_id = cpu_id;
+ 

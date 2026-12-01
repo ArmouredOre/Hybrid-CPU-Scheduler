@@ -18,18 +18,24 @@ Scripts expect to live in `~/sched`; LAVD is built from [scx](https://github.com
 | `code/bench.sh` | Runs the receiver 3 times, prints each time |
 | `code/demo.sh` | Final-review demo: EEVDF vs pipe3 vs LAVD+plan with 4 busy threads |
 | `code/pipe*.bpf.c` | Our standalone sched_ext schedulers (pipe3 = best) |
+| `code/contend*.sh`, `code/ebench.sh`, `code/*pin.sh` | Contention, energy and pinning experiments |
+| `code/sched*.json` | Fixed pipeline schedule for the receiver (`-T FILE -J sched.json`) |
 | `code/slack.sh` | Userspace slack controller (did not help, kept as a negative result) |
 | `code/energy.py`, `code/esweep.sh` | Battery-based energy measurement |
-| `results/` | All measured numbers |
+| `results/` | Summary tables; `results/raw/` = raw logs from the M2 |
 
 ## LAVD patch
-Copy `plan_hint.h` to `~/scx/scheds/rust/scx_lavd/src/bpf/`, `#include "plan_hint.h"` in `main.bpf.c`, then make one change in LAVD's select_cpu: try the planned CPU first and fall back to LAVD's own pick.
+`code/lavd-plan-hint.patch` is the real 2-line change to LAVD's `main.bpf.c` (include `plan_hint.h`, then in `lavd_select_cpu` use the planned CPU if it is idle, else LAVD's own pick):
 ```c
-cpu_id = plan_cpu(p);
-if (cpu_id < 0)
-	cpu_id = pick_idle_cpu(...);   /* LAVD's original call, unchanged */
+cpu_id = plan_cpu(p); if (cpu_id >= 0) found_idle = true; else cpu_id = pick_idle_cpu(&ictx, true, &found_idle);
 ```
-Build: `cd ~/scx && cargo build --release -p scx_lavd`
+Apply and build:
+```
+cp code/plan_hint.h ~/scx/scheds/rust/scx_lavd/src/bpf/
+cd ~/scx && patch -p1 < /path/to/code/lavd-plan-hint.patch
+cargo build --release -p scx_lavd
+```
+The standalone `pipe*.bpf.c` schedulers need `vmlinux.h`: `bpftool btf dump file /sys/kernel/btf/vmlinux format c > vmlinux.h`
 
 ## Run
 ```
