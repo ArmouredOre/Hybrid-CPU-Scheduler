@@ -1,0 +1,37 @@
+#include "vmlinux.h"
+#include <bpf/bpf_helpers.h>
+#include <bpf/bpf_tracing.h>
+char _license[] SEC("license") = "GPL";
+s32 scx_bpf_select_cpu_dfl(struct task_struct *p, s32 prev_cpu, u64 wake_flags, bool *is_idle) __ksym;
+void scx_bpf_dsq_insert(struct task_struct *p, u64 dsq_id, u64 slice, u64 enq_flags) __ksym;
+void scx_bpf_kick_cpu(s32 cpu, u64 flags) __ksym;
+bool bpf_cpumask_test_cpu(u32 cpu, const struct cpumask *cpumask) __ksym;
+struct { __uint(type, BPF_MAP_TYPE_HASH); __uint(max_entries, 1024); __type(key, u32); __type(value, s32); } plan SEC(".maps");
+static s32 planned_cpu(struct task_struct *p) {
+	u32 tid = p->pid; s32 *cpu = bpf_map_lookup_elem(&plan, &tid);
+	if (cpu && bpf_cpumask_test_cpu(*cpu, p->cpus_ptr)) return *cpu;
+	return -1;
+}
+SEC("struct_ops/pipe_select_cpu")
+s32 BPF_PROG(pipe_select_cpu, struct task_struct *p, s32 prev_cpu, u64 wake_flags) {
+	s32 cpu = planned_cpu(p); bool idle = false;
+	if (cpu >= 0) return cpu;
+	cpu = scx_bpf_select_cpu_dfl(p, prev_cpu, wake_flags, &idle);
+	if (idle) scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, 0);
+	return cpu;
+}
+SEC("struct_ops/pipe_enqueue")
+void BPF_PROG(pipe_enqueue, struct task_struct *p, u64 enq_flags) {
+	s32 cpu = planned_cpu(p);
+	if (cpu >= 0) {
+		scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL_ON | cpu, SCX_SLICE_DFL, enq_flags);
+		scx_bpf_kick_cpu(cpu, SCX_KICK_PREEMPT);
+		return;
+	}
+	scx_bpf_dsq_insert(p, SCX_DSQ_GLOBAL, SCX_SLICE_DFL, enq_flags);
+}
+SEC(".struct_ops.link")
+struct sched_ext_ops pipe_ops = {
+	.select_cpu = (void *)pipe_select_cpu, .enqueue = (void *)pipe_enqueue,
+	.flags = SCX_OPS_ENQ_LAST, .name = "pipe",
+};

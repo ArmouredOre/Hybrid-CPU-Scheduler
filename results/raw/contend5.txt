@@ -1,0 +1,16 @@
+== shortslice, 0 busy threads
+run 1: 37.84 s
+run 2: 42.12 s
+run 3: 30.08 s
+== shortslice, 1 busy threads
+run 1: 21.47 s
+run 2: 22.45 s
+run 3: 19.48 s
+== shortslice, 2 busy threads
+run 1: 11.34 s
+run 2: 11.95 s
+run 3: 10.97 s
+== shortslice, 4 busy threads
+run 1: 10.63 s
+run 2: 9.24 s
+run 3: 10.50 s

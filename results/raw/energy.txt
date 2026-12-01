@@ -1,0 +1,12 @@
+EEVDF run 1: time 5.0 s | avg power 17.22 W | energy 86.8 J | samples 10 | 51.0 mJ/frame
+EEVDF run 2: time 5.0 s | avg power 21.96 W | energy 110.1 J | samples 10 | 79.4 mJ/frame
+EEVDF run 3: time 4.5 s | avg power 20.31 W | energy 91.6 J | samples 9 | 62.6 mJ/frame
+BPFLand run 1: time 6.0 s | avg power 17.23 W | energy 103.6 J | samples 12 | 61.2 mJ/frame
+BPFLand run 2: time 6.0 s | avg power 19.05 W | energy 114.5 J | samples 12 | 74.3 mJ/frame
+BPFLand run 3: time 6.0 s | avg power 18.59 W | energy 111.7 J | samples 12 | 71.0 mJ/frame
+LAVD run 1: time 7.5 s | avg power 16.07 W | energy 120.7 J | samples 15 | 66.1 mJ/frame
+LAVD run 2: time 7.5 s | avg power 16.69 W | energy 125.6 J | samples 15 | 71.7 mJ/frame
+LAVD run 3: time 7.0 s | avg power 16.66 W | energy 116.9 J | samples 14 | 66.6 mJ/frame
+pipe-planB run 1: time 6.8 s | avg power 16.70 W | energy 113.4 J | samples 13 | 65.1 mJ/frame
+pipe-planB run 2: time 8.9 s | avg power 16.22 W | energy 144.9 J | samples 17 | 80.0 mJ/frame
+pipe-planB run 3: time 7.4 s | avg power 16.99 W | energy 126.6 J | samples 14 | 73.4 mJ/frame

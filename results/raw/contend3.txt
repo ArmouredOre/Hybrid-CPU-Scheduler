@@ -1,0 +1,16 @@
+== sametype, 0 busy threads
+run 1: 6.93 s
+run 2: 9.84 s
+run 3: 9.10 s
+== sametype, 1 busy threads
+run 1: 7.81 s
+run 2: 8.79 s
+run 3: 8.40 s
+== sametype, 2 busy threads
+run 1: 7.07 s
+run 2: 7.77 s
+run 3: 8.38 s
+== sametype, 4 busy threads
+run 1: 7.09 s
+run 2: 7.10 s
+run 3: 7.11 s
